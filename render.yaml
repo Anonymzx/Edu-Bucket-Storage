@@ -1,0 +1,37 @@
+# Blueprint Render untuk backend EDU CLOUD STORAGE.
+# Dashboard Render → New → Blueprint → pilih repository ini.
+# Isi nilai environment yang ditandai `sync: false` di dashboard Render.
+services:
+  - type: web
+    name: edu-cloud-api
+    runtime: node
+    rootDir: server
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.13.0
+      - key: NODE_ENV
+        value: production
+      - key: DATA_BACKEND
+        value: local
+      - key: SERVE_CLIENT
+        value: "false"
+      - key: CLIENT_ORIGIN
+        sync: false
+      - key: LOCAL_ADMIN_EMAIL
+        value: admin
+      - key: LOCAL_ADMIN_PASSWORD
+        sync: false
+      - key: LOCAL_DB_PATH
+        value: ./data/educloud.db
+      - key: LOCAL_STORAGE_DIR
+        value: ./storage
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MAX_FILE_SIZE_MB
+        value: "20"
+      - key: STORAGE_QUOTA_BYTES
+        value: "5368709120"

@@ -1,0 +1,20 @@
+node_modules/
+dist/
+.env
+.env.local
+*.log
+
+# Local demo runtime data
+server/data/
+server/storage/
+server/demo-assets/
+server/tmp/
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+.vercel
+.env*

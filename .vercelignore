@@ -1,0 +1,16 @@
+server/.env
+server/.env.*
+.env
+.env.*
+!.env.example
+server/data
+server/storage
+server/demo-assets
+server/tmp
+server/dist
+frontend/dist
+docs
+graphify-out
+.freebuff
+*.log
+.vercel
